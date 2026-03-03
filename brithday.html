@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advance Happy Birthday</title>
+
+<style>
+    :root {
+        --deep-red: #A50034;
+        --vibrant-red: #D50032;
+        --rich-crimson: #B22234;
+        --soft-pink: #F7C6C7;
+        --white: #FFFFFF;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+        background: linear-gradient(135deg, var(--soft-pink), var(--white));
+        overflow-x: hidden;
+        text-align: center;
+        color: var(--deep-red);
+    }
+
+    header {
+        padding: 60px 20px;
+        background: linear-gradient(135deg, var(--deep-red), var(--vibrant-red));
+        color: var(--white);
+    }
+
+    header h1 {
+        font-size: 3rem;
+    }
+
+    .content {
+        padding: 50px 20px;
+    }
+
+    .birthday-message {
+        font-size: 1.5rem;
+        margin-bottom: 30px;
+    }
+
+    button {
+        padding: 12px 30px;
+        font-size: 1rem;
+        border: none;
+        border-radius: 30px;
+        background-color: var(--vibrant-red);
+        color: var(--white);
+        cursor: pointer;
+        transition: 0.3s ease;
+    }
+
+    button:hover {
+        background-color: var(--rich-crimson);
+        transform: scale(1.05);
+    }
+
+    .balloon {
+        position: absolute;
+        bottom: -150px;
+        width: 50px;
+        height: 70px;
+        border-radius: 50%;
+        animation: float 6s linear forwards;
+    }
+
+    .balloon::after {
+        content: '';
+        position: absolute;
+        width: 2px;
+        height: 40px;
+        background: var(--deep-red);
+        left: 50%;
+        bottom: -40px;
+    }
+
+    @keyframes float {
+        from {
+            transform: translateY(0);
+        }
+        to {
+            transform: translateY(-110vh);
+        }
+    }
+
+    footer {
+        margin-top: 50px;
+        padding: 20px;
+        background: var(--rich-crimson);
+        color: var(--white);
+    }
+
+    canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+    }
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🎉 Advance Happy Birthday! 🎂</h1>
+</header>
+
+<div class="content">
+    <div class="birthday-message">
+        Wishing you an amazing celebration in advance! 💕✨
+    </div>
+    <button onclick="celebrate()">Celebrate 🎊</button>
+</div>
+
+<footer>
+    Made with ❤️ for your special day
+</footer>
+
+<canvas id="confettiCanvas"></canvas>
+
+<script>
+
+    function celebrate() {
+        launchConfetti();
+        createBalloons();
+    }
+
+    function createBalloons() {
+        for (let i = 0; i < 8; i++) {
+            let balloon = document.createElement("div");
+            balloon.classList.add("balloon");
+
+            balloon.style.left = Math.random() * 100 + "vw";
+            balloon.style.backgroundColor =
+                ["#A50034","#D50032","#B22234","#F7C6C7"]
+                [Math.floor(Math.random()*4)];
+
+            document.body.appendChild(balloon);
+
+            // Remove balloon after animation
+            setTimeout(() => {
+                balloon.remove();
+            }, 6000);
+        }
+    }
+
+    const canvas = document.getElementById("confettiCanvas");
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    function launchConfetti() {
+        for (let i = 0; i < 150; i++) {
+            setTimeout(() => {
+                drawConfetti();
+            }, i * 5);
+        }
+    }
+
+    function drawConfetti() {
+        const x = Math.random() * canvas.width;
+        const y = Math.random() * canvas.height;
+        const size = Math.random() * 6 + 4;
+
+        ctx.fillStyle = ["#A50034","#D50032","#B22234","#F7C6C7","#FFFFFF"]
+            [Math.floor(Math.random()*5)];
+
+        ctx.fillRect(x, y, size, size);
+    }
+
+    window.addEventListener("resize", () => {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    });
+
+</script>
+
+</body>
+</html>
